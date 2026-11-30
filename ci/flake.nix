@@ -2,7 +2,7 @@
 {
   inputs = {
     nixpkgs_unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs_26_05.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs_26_05.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     nix-darwin_unstable.url = "github:nix-darwin/nix-darwin";
     nix-darwin_26_05.url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
