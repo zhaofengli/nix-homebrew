@@ -345,6 +345,9 @@ let
 
     # 4.3.5: Clear GIT_REVISION to bypass caching mechanism
     sed -i -e 's/^GIT_REVISION=.*/GIT_REVISION=""; HOMEBREW_VERSION="${brew.version}"/g' "$brew_sh"
+
+    # 7.0.0: The git lookup moved into set-homebrew-version-from-git
+    sed -i -e 's/^set-homebrew-version-from-git$/HOMEBREW_VERSION="${brew.version}"/g' "$brew_sh"
   '');
 in {
   options = {
