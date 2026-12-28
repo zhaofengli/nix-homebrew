@@ -37,6 +37,15 @@ let
   brew = if cfg.patchBrew then patchBrew cfg.package else cfg.package;
   ruby = pkgs.ruby_4_0;
 
+  # Homebrew needs json >= 2.19.2 to verify bottle attestations.
+  # Ruby 4.0.10 bundles 2.18.3.
+  rubyJson = pkgs.buildRubyGem {
+    inherit ruby;
+    gemName = "json";
+    version = "3.1.0";
+    source.sha256 = "sha256-POfM+P3liWAXejp1bDHykqTB4d7e6IRUcJalsGBOO9g=";
+  };
+
   # Sadly, we cannot replace coreutils since the GNU implementations
   # behave differently.
   runtimePath = lib.makeBinPath [ pkgs.gitMinimal ];
@@ -336,6 +345,7 @@ let
       chmod u+w "$ruby_sh" "$bundler_setup_rb"
       echo -e "setup-ruby-path() { export HOMEBREW_RUBY_PATH=\"${ruby}/bin/ruby\"; }" >>"$ruby_sh"
       echo -e "$:.unshift \"${ruby.gems.fiddle}/${ruby.gemPath}/gems/fiddle-${ruby.gems.fiddle.version}/lib\"" >>"$bundler_setup_rb"
+      echo -e "$:.unshift \"${rubyJson}/${ruby.gemPath}/gems/json-${rubyJson.version}/lib\"" >>"$bundler_setup_rb"
     fi
   '' + lib.optionalString (brew ? version) ''
     # Embed version number instead of checking with git
